@@ -415,13 +415,13 @@ footer a {
     <span>COLLECTION</span>
   </div>
 
-  <nav>
-    <a href="#home" onclick="openWelcomeScreen(event)">Home</a>
-    <a href="#products">Collections</a>
-    <a href="#about">About</a>
-    <a href="#contact">Contact</a>
-    <a href="#reviews">Review</a>
-  </nav>
+<nav>
+  <a href="#home" onclick="openWelcomeScreen(event)">Home</a>
+  <a href="#products" onclick="showPage('products', event)">Collections</a>
+  <a href="#about" onclick="showPage('about', event)">About</a>
+  <a href="#contact" onclick="showPage('contact', event)">Contact</a>
+  <a href="#reviews" onclick="showPage('reviews', event)">Review</a>
+</nav>
 </header>
 
 <section class="section" id="products">
@@ -747,22 +747,25 @@ footer a {
 </p>
 
 <script>
-function closeWelcomeScreen() {
-  const screen = document.getElementById('welcome-cover');
-  if (screen) screen.style.display = 'none';
-}
-
-function openWelcomeScreen(event) {
+function showPage(pageId, event) {
   if (event) event.preventDefault();
 
-  const screen = document.getElementById('welcome-cover');
+  const pages = ['products', 'about', 'contact', 'reviews'];
 
-  if (screen) {
-    screen.style.display = 'flex';
-    screen.scrollTop = 0;
-  }
+  pages.forEach(function(id) {
+    const section = document.getElementById(id);
 
-  history.replaceState(null, '', '#home');
+    if (section) {
+      section.style.display = id === pageId ? 'block' : 'none';
+    }
+  });
+
+  window.scrollTo({
+    top: 0,
+    behavior: 'smooth'
+  });
+
+  history.replaceState(null, '', '#' + pageId);
 }
 </script>
 
