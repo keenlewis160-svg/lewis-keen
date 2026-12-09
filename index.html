@@ -794,6 +794,23 @@ function shopNow(event) {
     behavior: 'smooth'
   });
 }
+function openWelcomeScreen(event) {
+  if (event) event.preventDefault();
+
+  const welcome = document.getElementById('welcome-cover');
+
+  if (welcome) {
+    welcome.style.display = 'flex';
+    welcome.scrollTop = 0;
+  }
+
+  window.scrollTo({
+    top: 0,
+    behavior: 'smooth'
+  });
+
+  history.replaceState(null, '', '#home');
+}
 </script>
 
 </body>
