@@ -314,6 +314,27 @@ footer a {
     gap: 12px;
   }
 }
+
+.welcome-cover {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-y: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 28px 16px;
+
+  /* Let the website background show through */
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+
+  text-align: center;
+}
+
 </style>
 </head>
 
