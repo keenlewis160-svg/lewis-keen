@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -62,40 +63,122 @@ nav a:hover {
   color: var(--gold);
 }
 
-.hero {
-  padding: 35px 7%;
+/* FLOATING WELCOME SCREEN */
+.welcome-cover {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-y: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 28px 16px;
+  background:
+    radial-gradient(circle at top, rgba(83, 60, 19, 0.58), transparent 48%),
+    rgba(0, 0, 0, 0.97);
   text-align: center;
-  background: radial-gradient(circle, #292014, #080808 70%);
 }
 
-.hero img {
+.welcome-card {
   width: 100%;
-  max-width: 750px;
-  max-height: 620px;
-  object-fit: contain;
+  max-width: 900px;
+  margin: auto;
+  padding: 34px 28px;
+  background: linear-gradient(145deg, rgba(24, 21, 15, 0.98), rgba(5, 5, 5, 0.98));
   border: 1px solid var(--gold);
+  border-radius: 14px;
+  box-shadow: 0 0 35px rgba(214, 168, 68, 0.18);
 }
 
-.hero h1 {
+.welcome-card h1 {
   color: var(--gold);
   font-family: Georgia, serif;
-  font-size: 38px;
-  margin: 25px 0 10px;
+  font-size: clamp(28px, 5vw, 43px);
+  margin-bottom: 18px;
 }
 
-.hero p {
+.welcome-card .welcome-intro,
+.welcome-card .welcome-join {
   color: #ddd;
-  margin-bottom: 22px;
+  line-height: 1.8;
+  max-width: 800px;
+  margin: 0 auto 22px;
 }
 
-.gold-button {
+.welcome-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin: 25px 0;
+  text-align: left;
+}
+
+.welcome-panel {
+  background: #111;
+  border: 1px solid #59451f;
+  border-radius: 9px;
+  padding: 20px;
+}
+
+.welcome-panel h2 {
+  color: var(--gold);
+  font-family: Georgia, serif;
+  text-align: center;
+  font-size: 23px;
+  margin-bottom: 12px;
+}
+
+.welcome-panel p,
+.welcome-panel li {
+  color: #ccc;
+  line-height: 1.75;
+  font-size: 14px;
+}
+
+.welcome-panel ul {
+  padding-left: 19px;
+}
+
+.welcome-panel li {
+  margin: 8px 0;
+}
+
+.welcome-join strong {
+  color: var(--gold);
+}
+
+.welcome-shop {
   display: inline-block;
+  margin-top: 5px;
+  padding: 15px 42px;
   background: var(--gold);
   color: #080808;
-  padding: 13px 28px;
-  border-radius: 5px;
+  border-radius: 6px;
   text-decoration: none;
   font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.welcome-shop:hover {
+  background: white;
+}
+
+@media(max-width:600px) {
+  .welcome-cover {
+    align-items: flex-start;
+    padding: 14px 10px;
+  }
+
+  .welcome-card {
+    padding: 25px 16px;
+  }
+
+  .welcome-columns {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
 }
 
 .section {
@@ -135,17 +218,15 @@ nav a:hover {
   border-color: var(--gold);
 }
 
-
 .product img {
-    width: 100%;
-    height: 220px;
-    object-fit: contain;
-    object-position: center;
-    background: #080808;
-    padding: 4px;
-    display: block;
+  width: 100%;
+  height: 220px;
+  object-fit: contain;
+  object-position: center;
+  background: #080808;
+  padding: 4px;
+  display: block;
 }
-
 
 .product-info {
   padding: 18px;
@@ -224,73 +305,75 @@ footer a {
     margin: 0 8px;
   }
 
-  .hero h1 {
-    font-size: 29px;
-  }
-
   .section {
     padding: 40px 5%;
   }
-}
 
-/* MOBILE PRODUCT LAYOUT */
-@media (max-width: 600px) {
-    .products {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
-    }
+  .products {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
 }
-
 </style>
 </head>
 
 <body>
-  
-<!-- WELCOME COVER -->
-<div id="welcome-cover" style="
-    position: fixed;
-    inset: 0;
-    z-index: 9999;
-    height: 100vh;
-min-height: 100vh;
-box-sizing: border-box;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 25px;
-    background: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.75)),
-    url('cover page 1.png') center center / contain no-repeat;
-    color: white;
-">
-    
 
-<h1 style="color: #d6b344; font-size: clamp(26px, 7vw, 42px);">
-    WEEVPRO COLLECTION
-</h1>
+<!-- FLOATING HOME WELCOME SCREEN -->
+<div class="welcome-cover" id="welcome-cover">
+  <div class="welcome-card">
 
+    <h1>Welcome to Weevpro Collection</h1>
 
-    <p style="font-size: 19px; letter-spacing: 3px;">
-        WHERE CLASS MEETS FASHION
+    <p class="welcome-intro">
+      At Weevpro Collection, we create timeless, handcrafted bags and sandals
+      that celebrate traditional skill and everyday durability. Based in Nairobi,
+      our brand exists to connect thoughtful buyers with authentic, handmade
+      craftsmanship — while supporting the local artisans who make it possible.
     </p>
 
-    <a href="#products"
-       onclick="document.getElementById('welcome-cover').remove()"
-       style="
-       margin-top: 30px;
-       padding: 15px 40px;
-       background: #d6b344;
-       color: black;
-       text-decoration: none;
-       font-weight: bold;
-       border-radius: 5px;
-       ">
-       SHOP NOW
-    </a>
-</div>
-<!-- END WELCOME COVER -->
+    <div class="welcome-columns">
 
+      <div class="welcome-panel">
+        <h2>Our Mission</h2>
+        <p>
+          Behind every stitch, weave, and sole is a skilled maker. Weevpro Collection
+          was founded with a simple goal: to create sustainable opportunities for
+          local artisans and preserve traditional handcrafting techniques. When you
+          carry a Weevpro bag or step into a pair of our sandals, you are directly
+          supporting independent craftspeople, fair wages, and local talent.
+        </p>
+      </div>
+
+      <div class="welcome-panel">
+        <h2>Our Craft &amp; Materials</h2>
+        <p>
+          We believe accessories should be made slowly and built to last. Rather
+          than mass-producing items in factories, our pieces are carefully crafted
+          by hand in small batches.
+        </p>
+
+        <ul>
+          <li><strong>Thoughtful Materials:</strong> We work with PU leather and durable leather, chosen for their strength and natural beauty.</li>
+          <li><strong>Made by Hand:</strong> Every piece is cut, woven, and finished with attention to detail, meaning no two items are ever 100% identical.</li>
+          <li><strong>Everyday Comfort:</strong> Our bags and sandals are designed not just to look good, but to hold up to daily wear and get better with age.</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <p class="welcome-join">
+      <strong>Join Our Journey today.</strong><br>
+      Thank you for choosing handmade and standing with local artisans. Whether
+      you are looking for an everyday tote, a statement bag, or comfortable sandals
+      for warm days, we are proud to craft pieces you can carry with purpose.
+    </p>
+
+    <a href="#products" class="welcome-shop" onclick="closeWelcomeScreen()">SHOP NOW</a>
+
+  </div>
+</div>
+<!-- END FLOATING HOME WELCOME SCREEN -->
 
 <header>
   <div class="logo">
@@ -299,50 +382,15 @@ box-sizing: border-box;
   </div>
 
   <nav>
-    <a href="#home">Home</a>
+    <a href="#home" onclick="openWelcomeScreen(event)">Home</a>
     <a href="#products">Collections</a>
     <a href="#about">About</a>
     <a href="#contact">Contact</a>
-    <a href="#customer review">review</a>
+    <a href="#reviews">Review</a>
   </nav>
 </header>
 
-<section class="hero" id="home">
-
-  <img src="9036_enhanced.jpg"
-       alt=""
-
-  <h1>Where Class Meets Fashion</h1>
-
-  <p>Premium bags designed for comfort, durability and elegance.</p>
-
-  <a href="#products" class="gold-button">EXPLORE COLLECTION</a>
-
-</section>
-
-
-<!-- PROMOTIONAL POSTER -->
-<section style="
-    background: #080808;
-    padding: 30px 15px;
-    text-align: center;
-">
-    <img
-        src="Bag P.webp"
-        alt="Weevpro Collection Promotional Poster"
-        style="
-            display: block;
-            width: 100%;
-            max-width: 1100px;
-            height: auto;
-            margin: 0 auto;
-            border-radius: 10px;
-        "
-    >
-</section>
-<!-- END PROMOTIONAL POSTER -->
-
-  <section class="section" id="products">
+<section class="section" id="products">
 
   <h2 class="section-title">OUR COLLECTION</h2>
 
@@ -350,222 +398,258 @@ box-sizing: border-box;
     Discover your style. Carry your confidence.
   </p>
 
-<div class="products">
+  <div class="products">
+
     <div class="product">
-  <img src="Bag H.webp" alt="Travel Duffel Bag">
-  <div class="product-info">
-    <h3>Travel Duffel Bag</h3>
-    <p>Spacious and stylish travel bag.</p>
-    <div class="price">Price on enquiry</div>
-    <a class="order" href="https://wa.me/254751994114">ORDER ON WHATSAPP</a>
-  </div>
-</div>
+      <img src="Bag H.webp" alt="Travel Duffel Bag">
+      <div class="product-info">
+        <h3>Travel Duffel Bag</h3>
+        <p>Spacious and stylish travel bag.</p>
+        <div class="price">Price on enquiry</div>
+        <a class="order" href="https://wa.me/254751994114">ORDER ON WHATSAPP</a>
+      </div>
+    </div>
 
-<div class="product">
-  <img src="Bag N.png" alt="Shoulder Bag">
-  <div class="product-info">
-    <h3>Classic Shoulder Bag</h3>
-    <p>Elegant everyday shoulder bag.</p>
-    <div class="price">Price on enquiry</div>
-    <a class="order" href="https://wa.me/254751994114">ORDER ON WHATSAPP</a>
-  </div>
-</div>
+    <div class="product">
+      <img src="Bag N.png" alt="Shoulder Bag">
+      <div class="product-info">
+        <h3>Classic Shoulder Bag</h3>
+        <p>Elegant everyday shoulder bag.</p>
+        <div class="price">Price on enquiry</div>
+        <a class="order" href="https://wa.me/254751994114">ORDER ON WHATSAPP</a>
+      </div>
+    </div>
 
-<div class="product">
-    <img src="Bag A.png" alt="Weevpro Collection Bag">
-  <div class="product-info">
-    <h3>Travel Bag set </h3>
-    <p>Stylish backpack with multiple compartments.</p>
-    <div class="price">Price on enquiry</div>
-    <a class="order" href="https://wa.me/254751994114">ORDER ON WHATSAPP</a>
-  </div>
-</div>
+    <div class="product">
+      <img src="Bag A.png" alt="Weevpro Collection Bag">
+      <div class="product-info">
+        <h3>Travel Bag set</h3>
+        <p>Stylish backpack with multiple compartments.</p>
+        <div class="price">Price on enquiry</div>
+        <a class="order" href="https://wa.me/254751994114">ORDER ON WHATSAPP</a>
+      </div>
+    </div>
 
-<div class="product">
-  <img src="Bag C.png" alt="Leather Backpack">
-  <div class="product-info">
-    <h3>Leather backpack</h3>
-    <p>Matching bags for convenient travel.</p>
-    <div class="price">Price on enquiry</div>
-    <a class="order" href="https://wa.me/254751994114">ORDER ON WHATSAPP</a>
-  </div>
-</div>
+    <div class="product">
+      <img src="Bag C.png" alt="Leather Backpack">
+      <div class="product-info">
+        <h3>Leather backpack</h3>
+        <p>Matching bags for convenient travel.</p>
+        <div class="price">Price on enquiry</div>
+        <a class="order" href="https://wa.me/254751994114">ORDER ON WHATSAPP</a>
+      </div>
+    </div>
 
-<div class="product">
-  <img src="Bag I.webp" alt="Backpack">
-  <div class="product-info">
-    <h3>Everyday Backpack</h3>
-    <p>Practical backpack for everyday use.</p>
-    <div class="price">Price on enquiry</div>
-    <a class="order" href="https://wa.me/254751994114">ORDER ON WHATSAPP</a>
-  </div>
-</div>
+    <div class="product">
+      <img src="Bag I.webp" alt="Backpack">
+      <div class="product-info">
+        <h3>Everyday Backpack</h3>
+        <p>Practical backpack for everyday use.</p>
+        <div class="price">Price on enquiry</div>
+        <a class="order" href="https://wa.me/254751994114">ORDER ON WHATSAPP</a>
+      </div>
+    </div>
 
-<div class="product">
-  <img src="Bag M.png" alt= "Classic Backpack">
-  <div class="product-info">
-    <h3>Classic Backpack</h3>
-    <p>Smart and spacious Backpack.</p>
-    <div class="price">Price on enquiry</div>
-    <a class="order" href="https://wa.me/254751994114">ORDER ON WHATSAPP</a>
-  </div>
-</div>
+    <div class="product">
+      <img src="Bag M.png" alt="Classic Backpack">
+      <div class="product-info">
+        <h3>Classic Backpack</h3>
+        <p>Smart and spacious Backpack.</p>
+        <div class="price">Price on enquiry</div>
+        <a class="order" href="https://wa.me/254751994114">ORDER ON WHATSAPP</a>
+      </div>
+    </div>
 
-<div class="product">
-  <img src="Bag K.webp" alt="Lunch Bag">
-  <div class="product-info">
-    <h3>Leather Lunch Bag </h3>
-    <p>Spacious bag for your lunch.</p>
-    <div class="price">Price on enquiry</div>
-    <a class="order" href="https://wa.me/254751994114">ORDER ON WHATSAPP</a>
-  </div>
-  </div>
-<div class="product">
-    <img src="Bag B.png" alt="Sling Bag">
-    <h3>Sling Bag</h3>
-    <p>spacious Bag for personal things.</p>
-  <div class="price">price on enquiry</div>
-    <a class="order" href="https://wa.me/254751994114">ORDER ON WHATSAPP</a>
-</div>
-<div class="product">
-    <img src="Bag D.png" alt="Travel Bag">
-    <h3>Travel Bag</h3>
-    <p>Classic Everyday Travel Bag</p>
-  <div class="price">price on enquiry</div>
-    <a class="order" href="https://wa.me/254751994114">ORDER ON WHATSAPP</a>
-</div> 
-<div class="product">
-    <img src="Bag F.png" alt="Brown Travel Bag Set">
-    <h3>Brown Travel Bag Set</h3>
-    <p>Stylish Travel Bag</p>
-  <div class="price">price on enquiry</div>
-    <a class="order" href="https://wa.me/254751994114">ORDER ON WHATSAPP</a>
-</div>
-<div class="product">
-    <img src="Bag G.png" alt="Black Travel Bag">
-    <h3>Black Travel Bag</h3>
-    <p>Stylish Travel Bag</p>
-  <div class="price">price on enquiry</div>
-    <a class="order" href="https://wa.me/254751994114">ORDER ON WHATSAPP</a>
-</div>
-  <div class="product">
-    <img src="Bag O.png" alt="Travel Duffel Bag">
-    <h3>Blue Travel Duffel Bag</h3>
-    <p>Perfect for travel and Everyday use</p>
-  <div class="price">price on enquiry</div>
-    <a class="order" href="https://wa.me/254751994114">ORDER ON WHATSAPP</a>
-</div>
-  <div class="product">
-    <img src="Bag P.png" alt="Barrel Travel Bag">
-    <h3>Black Travel Bag</h3>
-    <p>Experience timeless style with this elegant black holdall</p>
-  <div class="price">price on enquiry</div>
-    <a class="order" href="https://wa.me/254751994114">ORDER ON WHATSAPP</a>
-</div>
-  <div class="product">
-    <img src="Bag Q.png" alt="Brown Tote Shoulder Bag">
-    <h3>Brown Tote Shoulder Bag</h3>
-    <p>Spacious interior and comfortable shoulder straps</p>
-  <div class="price">price on enquiry</div>
-    <a class="order" href="https://wa.me/254751994114">ORDER ON WHATSAPP</a>
-</div>
-  
+    <div class="product">
+      <img src="Bag K.webp" alt="Lunch Bag">
+      <div class="product-info">
+        <h3>Leather Lunch Bag</h3>
+        <p>Spacious bag for your lunch.</p>
+        <div class="price">Price on enquiry</div>
+        <a class="order" href="https://wa.me/254751994114">ORDER ON WHATSAPP</a>
+      </div>
+    </div>
+
+    <div class="product">
+      <img src="Bag B.png" alt="Sling Bag">
+      <div class="product-info">
+        <h3>Sling Bag</h3>
+        <p>Spacious bag for personal things.</p>
+        <div class="price">Price on enquiry</div>
+        <a class="order" href="https://wa.me/254751994114">ORDER ON WHATSAPP</a>
+      </div>
+    </div>
+
+    <div class="product">
+      <img src="Bag D.png" alt="Travel Bag">
+      <div class="product-info">
+        <h3>Travel Bag</h3>
+        <p>Classic Everyday Travel Bag</p>
+        <div class="price">Price on enquiry</div>
+        <a class="order" href="https://wa.me/254751994114">ORDER ON WHATSAPP</a>
+      </div>
+    </div>
+
+    <div class="product">
+      <img src="Bag F.png" alt="Brown Travel Bag Set">
+      <div class="product-info">
+        <h3>Brown Travel Bag Set</h3>
+        <p>Stylish Travel Bag</p>
+        <div class="price">Price on enquiry</div>
+        <a class="order" href="https://wa.me/254751994114">ORDER ON WHATSAPP</a>
+      </div>
+    </div>
+
+    <div class="product">
+      <img src="Bag G.png" alt="Black Travel Bag">
+      <div class="product-info">
+        <h3>Black Travel Bag</h3>
+        <p>Stylish Travel Bag</p>
+        <div class="price">Price on enquiry</div>
+        <a class="order" href="https://wa.me/254751994114">ORDER ON WHATSAPP</a>
+      </div>
+    </div>
+
+    <div class="product">
+      <img src="Bag O.png" alt="Travel Duffel Bag">
+      <div class="product-info">
+        <h3>Blue Travel Duffel Bag</h3>
+        <p>Perfect for travel and Everyday use</p>
+        <div class="price">Price on enquiry</div>
+        <a class="order" href="https://wa.me/254751994114">ORDER ON WHATSAPP</a>
+      </div>
+    </div>
+
+    <div class="product">
+      <img src="Bag P.png" alt="Barrel Travel Bag">
+      <div class="product-info">
+        <h3>Black Travel Bag</h3>
+        <p>Experience timeless style with this elegant black holdall</p>
+        <div class="price">Price on enquiry</div>
+        <a class="order" href="https://wa.me/254751994114">ORDER ON WHATSAPP</a>
+      </div>
+    </div>
+
+    <div class="product">
+      <img src="Bag Q.png" alt="Brown Tote Shoulder Bag">
+      <div class="product-info">
+        <h3>Brown Tote Shoulder Bag</h3>
+        <p>Spacious interior and comfortable shoulder straps</p>
+        <div class="price">Price on enquiry</div>
+        <a class="order" href="https://wa.me/254751994114">ORDER ON WHATSAPP</a>
+      </div>
+    </div>
+
     <div class="product">
       <img src="sandal 1.png" alt="Two-strap Leather Sandals">
-      <h3>Two-strap Leather Sandals</h3>
-      <p>Smart-Casual, comfortable Sandals</p>
-      <div class="price">price on enquiry</div>
-      <a class="order" href="https://wa.me/254751994114">ORDER ON WHATSAPP</a>
+      <div class="product-info">
+        <h3>Two-strap Leather Sandals</h3>
+        <p>Smart-Casual, comfortable Sandals</p>
+        <div class="price">Price on enquiry</div>
+        <a class="order" href="https://wa.me/254751994114">ORDER ON WHATSAPP</a>
+      </div>
     </div>
+
     <div class="product">
       <img src="sandal 2.png" alt="Beaded toe-loop Sandal">
-    <h3>Beaded toe-loop Sandal</h3>
-      <p>Wear them as the star of the outfit</p>
-      <div class="price">price on enquiry</div>
-      <a class="order"href="https://wa.me/254751994114">ORDER ON WHATSAAP</a>
+      <div class="product-info">
+        <h3>Beaded toe-loop Sandal</h3>
+        <p>Wear them as the star of the outfit</p>
+        <div class="price">Price on enquiry</div>
+        <a class="order" href="https://wa.me/254751994114">ORDER ON WHATSAPP</a>
+      </div>
     </div>
-<div class="product">
-    <img src="sandal 3.png" alt="Beaded toe-ring Sandals">
-    <div class="product-info">
+
+    <div class="product">
+      <img src="sandal 3.png" alt="Beaded toe-ring Sandals">
+      <div class="product-info">
         <h3>Beaded toe-ring Sandals</h3>
         <p>Elegant sandals with decorative beaded detailing.</p>
         <div class="price">Price on enquiry</div>
         <a class="order" href="https://wa.me/254751994114">ORDER ON WHATSAPP</a>
+      </div>
     </div>
-  </div>
-<div class="product">
-    <img src="sandal 4.png" alt="Brown Beaded Sandals">
-    <div class="product-info">
+
+    <div class="product">
+      <img src="sandal 4.png" alt="Brown Beaded Sandals">
+      <div class="product-info">
         <h3>Brown Beaded Sandals</h3>
         <p>Stylish brown sandals with a unique multi-strap design.</p>
         <div class="price">Price on enquiry</div>
         <a class="order" href="https://wa.me/254751994114">ORDER ON WHATSAPP</a>
+      </div>
     </div>
-  </div>
+
     <div class="product">
-    <img src="sandal 5.png" alt="Medallion Beaded Sandals">
-    <div class="product-info">
+      <img src="sandal 5.png" alt="Medallion Beaded Sandals">
+      <div class="product-info">
         <h3>Medallion Beaded Sandals</h3>
         <p>The classiest of the class.</p>
         <div class="price">Contact for Price</div>
         <a class="order" href="https://wa.me/254751994114" target="_blank">ORDER ON WHATSAPP</a>
-    </div>
       </div>
+    </div>
+
     <div class="product">
-    <img src="sandal 6.png" alt="Stitched Leather Sandals">
-    <div class="product-info">
+      <img src="sandal 6.png" alt="Stitched Leather Sandals">
+      <div class="product-info">
         <h3>Stitched Leather Sandals</h3>
         <p>Stylish designed sandals.</p>
         <div class="price">Contact for Price</div>
         <a class="order" href="https://wa.me/254751994114" target="_blank">ORDER ON WHATSAPP</a>
-    </div>
-</div>
- <div class="product">
-    <img src="sandal 7.png" alt="Strappy gladiators Sandals">
-    <div class="product-info">
-        <h3>Strappy gladiators Sandals</h3>
-        <p>Bold and sreet-ready sandals.</p>
-        <div class="price">Contact for Price</div>
-        <a class="order" href="https://wa.me/254751994114" target="_blank">ORDER ON WHATSAPP</a> 
-    </div>
-   </div>
-    <div class="product">
-    <img src="sandal 8.webp" alt="Black Sandals">
-    <div class="product-info">
-        <h3>Black Sandals</h3>
-        <p>comfortable and classy sandals.</p>
-        <div class="price">Contact for Price</div>
-        <a class="order" href="https://wa.me/254751994114" target="_blank">ORDER ON WHATSAPP</a> 
-    </div>
       </div>
-     <div class="product">
-    <img src="sandal 9.webp" alt="Cross strap Sandals">
-    <div class="product-info">
-        <h3>cross strap Sandals</h3>
+    </div>
+
+    <div class="product">
+      <img src="sandal 7.png" alt="Strappy gladiators Sandals">
+      <div class="product-info">
+        <h3>Strappy gladiators Sandals</h3>
+        <p>Bold and street-ready sandals.</p>
+        <div class="price">Contact for Price</div>
+        <a class="order" href="https://wa.me/254751994114" target="_blank">ORDER ON WHATSAPP</a>
+      </div>
+    </div>
+
+    <div class="product">
+      <img src="sandal 8.webp" alt="Black Sandals">
+      <div class="product-info">
+        <h3>Black Sandals</h3>
+        <p>Comfortable and classy sandals.</p>
+        <div class="price">Contact for Price</div>
+        <a class="order" href="https://wa.me/254751994114" target="_blank">ORDER ON WHATSAPP</a>
+      </div>
+    </div>
+
+    <div class="product">
+      <img src="sandal 9.webp" alt="Cross strap Sandals">
+      <div class="product-info">
+        <h3>Cross strap Sandals</h3>
         <p>Smart and casual sandals.</p>
         <div class="price">Contact for Price</div>
-        <a class="order" href="https://wa.me/254751994114" target="_blank">ORDER ON WHATSAPP</a> 
+        <a class="order" href="https://wa.me/254751994114" target="_blank">ORDER ON WHATSAPP</a>
+      </div>
     </div>
-       
-  </section>
+
+  </div>
+</section>
 
 <section class="section about" id="about">
-
   <h2 class="section-title">ABOUT WEEVPRO</h2>
 
   <p>
     Welcome to Weevpro Collection, where class meets fashion.
-    Weevpro collection is a fashion and lifestyle brand inspired by elengance, quality and individuality. We believe that style is more than what you wear; it's how you express yourself.
-    Our collection brings together fashionable, functional and timeless pieces, including accessories.
+    Weevpro collection is a fashion and lifestyle brand inspired by elegance,
+    quality and individuality. We believe that style is more than what you wear;
+    it's how you express yourself.
+    Our collection brings together fashionable, functional and timeless pieces,
+    including accessories.
     Our mission is to make everyday style effortlessly classy and accessible.
   </p>
 
   <p><strong style="color:#d6a844">WE CARRY. YOU CONQUER.</strong></p>
-
 </section>
 
 <footer id="contact">
-
   <strong>WEEVPRO COLLECTION</strong>
 
   <p>For orders and enquiries:</p>
@@ -598,37 +682,56 @@ box-sizing: border-box;
       What our customers say about Weevpro Collection.
     </p>
 
-   <h2 style="color:#d6a844;">RATE US & CUSTOMER REVIEWS</h2>
+    <h2 style="color:#d6a844;">RATE US & CUSTOMER REVIEWS</h2>
 
-<p style="color:#ccc; margin-bottom:20px;">
-  Have you shopped with us? We'd love to hear about your experience!
-</p>
+    <p style="color:#ccc; margin-bottom:20px;">
+      Have you shopped with us? We'd love to hear about your experience!
+    </p>
 
-<h3 style="color:#d6a844;">RATE YOUR EXPERIENCE</h3>
+    <h3 style="color:#d6a844;">RATE YOUR EXPERIENCE</h3>
 
-<div style="font-size:30px; margin:15px 0;">
-  ⭐ ⭐ ⭐ ⭐ ⭐
-</div>
+    <div style="font-size:30px; margin:15px 0;">
+      ⭐ ⭐ ⭐ ⭐ ⭐
+    </div>
 
-<p style="color:#ccc;">
-  Your feedback helps us serve you better.
-</p>
+    <p style="color:#ccc;">
+      Your feedback helps us serve you better.
+    </p>
 
-<iframe
-  src="https://docs.google.com/forms/d/e/1FAIpQLScNwrk72RFH6k5ScXIGgwVs_-hi51BrDnW1MAApxoftsjT2VA/viewform?embedded=true"
-  width="100%"
-  height="900"
-  frameborder="0"
-  marginheight="0"
-  marginwidth="0">
-  Loading…
-</iframe>
+    <iframe
+      src="https://docs.google.com/forms/d/e/1FAIpQLScNwrk72RFH6k5ScXIGgwVs_-hi51BrDnW1MAApxoftsjT2VA/viewform?embedded=true"
+      width="100%"
+      height="900"
+      frameborder="0"
+      marginheight="0"
+      marginwidth="0">
+      Loading…
+    </iframe>
 
-</section>
+  </section>
+
   <p>© 2026 Weevpro Collection. All rights reserved.</p>
-
 </footer>
 
+<script>
+function closeWelcomeScreen() {
+  const screen = document.getElementById('welcome-cover');
+  if (screen) screen.style.display = 'none';
+}
+
+function openWelcomeScreen(event) {
+  if (event) event.preventDefault();
+
+  const screen = document.getElementById('welcome-cover');
+
+  if (screen) {
+    screen.style.display = 'flex';
+    screen.scrollTop = 0;
+  }
+
+  history.replaceState(null, '', '#home');
+}
+</script>
 
 </body>
 </html>
