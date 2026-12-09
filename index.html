@@ -403,8 +403,7 @@ footer a {
       for warm days, we are proud to craft pieces you can carry with purpose.
     </p>
 
-    <a href="#products" class="welcome-shop" onclick="closeWelcomeScreen()">SHOP NOW</a>
-
+   <a href="#products" class="welcome-shop" onclick="shopNow(event)">SHOP NOW</a>
   </div>
 </div>
 <!-- END FLOATING HOME WELCOME SCREEN -->
@@ -766,6 +765,34 @@ function showPage(pageId, event) {
   });
 
   history.replaceState(null, '', '#' + pageId);
+}
+function shopNow(event) {
+  event.preventDefault();
+
+  // Hide the welcome screen
+  const welcome = document.getElementById('welcome-cover');
+  if (welcome) {
+    welcome.style.display = 'none';
+  }
+
+  // Show the product collection only
+  const pages = ['products', 'about', 'contact', 'reviews'];
+
+  pages.forEach(function(id) {
+    const section = document.getElementById(id);
+
+    if (section) {
+      section.style.display = id === 'products' ? 'block' : 'none';
+    }
+  });
+
+  // Navigate to the products
+  history.replaceState(null, '', '#products');
+
+  window.scrollTo({
+    top: 0,
+    behavior: 'smooth'
+  });
 }
 </script>
 
